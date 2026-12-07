@@ -55,7 +55,7 @@ class RonInjectedFormatterTest : RonFormatterTestCaseBase() {
                     }
                     super.visitElement(element)
                 }
-            }
+            },
         )
         return result
     }

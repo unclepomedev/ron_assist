@@ -134,8 +134,9 @@ class RonSmartEnterProcessor : SmartEnterProcessor() {
     }
 
     private fun entryPrecedingComma(element: PsiElement?): PsiElement? {
-        if (element?.node?.elementType != RonTypes.COMMA) return null
-        var prev: PsiElement? = element.prevSibling
+        val comma = element ?: return null
+        if (comma.node?.elementType != RonTypes.COMMA) return null
+        var prev: PsiElement? = comma.prevSibling
         while (prev != null && prev.isSkippableSibling()) prev = prev.prevSibling
         return prev?.takeIf {
             it is RonStructEntry ||

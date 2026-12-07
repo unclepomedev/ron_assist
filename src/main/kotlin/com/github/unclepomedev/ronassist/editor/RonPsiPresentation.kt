@@ -36,6 +36,7 @@ object RonPsiPresentation {
                 val name = RonPsiImplUtil.getNameIdentifier(element)?.text
                 if (name != null) "$name(...)" else "(...)"
             }
+
             is RonMapEntry -> renderMapKey(element)
             is RonStructEntry -> RonPsiImplUtil.getNameIdentifier(element)?.text ?: "<entry>"
             else -> oneLinePreview(element.text)
@@ -76,7 +77,10 @@ object RonPsiPresentation {
             range?.substring(keyVal.text) ?: keyVal.text
         } else {
             val elementType = keyVal?.node?.elementType
-            if (elementType == RonTypes.IDENTIFIER || elementType == RonTypes.RAW_IDENTIFIER) {
+            if (
+                keyVal != null &&
+                    (elementType == RonTypes.IDENTIFIER || elementType == RonTypes.RAW_IDENTIFIER)
+            ) {
                 RonPsiImplUtil.normalizedIdentifier(keyVal)
             } else {
                 primaryLabel(entry)
@@ -126,6 +130,7 @@ object RonPsiPresentation {
                 val name = RonPsiImplUtil.getNameIdentifier(child)?.text
                 if (name != null) "$name(...)" else "(...)"
             }
+
             else -> oneLinePreview(child.text)
         }
     }
@@ -174,11 +179,13 @@ object RonPsiPresentation {
                     RonPsiImplUtil.getValue(element)?.let { previewValue(it) } ?: return null
                 "${primaryLabel(element)} = $preview"
             }
+
             is RonStructEntry -> {
                 val preview =
                     RonPsiImplUtil.getValue(element)?.let { previewValue(it) } ?: return null
                 "${primaryLabel(element)} = $preview"
             }
+
             is RonStructOrTuple -> {
                 val name = RonPsiImplUtil.getNameIdentifier(element)?.text ?: return null
                 val fieldCount = RonPsiImplUtil.getStructEntries(element).size
@@ -189,6 +196,7 @@ object RonPsiPresentation {
                     else -> "$name (empty)"
                 }
             }
+
             else -> null
         }
 
