@@ -251,9 +251,16 @@ line" """,
         val file = myFixture.file as RonFile
         val entry =
             PsiTreeUtil.findChildOfType(file, RonMapEntry::class.java) ?: error("entry not found")
-        // stringContentRange returns null for unclosed string like "unclosed,
-        // so raw text is kept as-is and lowercased
         assertEquals("\"unclosed", RonPsiPresentation.sortKey(entry))
+    }
+
+    fun testSortKeyIncompleteRawIdentifierMapEntry() {
+        myFixture.configureByText("test.ron", "{r#Raw:}")
+        val file = myFixture.file as RonFile
+        val entry =
+            PsiTreeUtil.findChildOfType(file, RonMapEntry::class.java) ?: error("entry not found")
+
+        assertEquals("raw", RonPsiPresentation.sortKey(entry))
     }
 
     fun testSortKeyStructEntriesAndNames() {
@@ -266,8 +273,6 @@ line" """,
         )
         val file = myFixture.file as RonFile
         val structs = PsiTreeUtil.findChildrenOfType(file, RonStructOrTuple::class.java).toList()
-        // structs[0] is root anonymous tuple, structs[1] is r#MyStruct, structs[2] is anonymous
-        // tuple (anon_field: 3)
         val namedStruct = structs[1]
         val anonTuple = structs[2]
 

@@ -12,5 +12,5 @@ class RonQuoteHandler :
             RonTypes.RAW_STRING,
             RonTypes.RAW_BYTE_STRING,
             RonTypes.CHAR,
-        )
+        ),
     )

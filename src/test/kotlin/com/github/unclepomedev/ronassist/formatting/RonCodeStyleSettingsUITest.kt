@@ -23,7 +23,7 @@ class RonCodeStyleSettingsUITest : BasePlatformTestCase() {
         assertFalse(
             provider
                 .getCodeSample(LanguageCodeStyleSettingsProvider.SettingsType.INDENT_SETTINGS)
-                .isNullOrBlank()
+                .isNullOrBlank(),
         )
     }
 

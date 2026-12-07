@@ -142,6 +142,6 @@ class RonAnnotatorTest : BasePlatformTestCase() {
 
     private fun textOf(info: HighlightInfo): String =
         myFixture.editor.document.getText(
-            com.intellij.openapi.util.TextRange(info.startOffset, info.endOffset)
+            com.intellij.openapi.util.TextRange(info.startOffset, info.endOffset),
         )
 }

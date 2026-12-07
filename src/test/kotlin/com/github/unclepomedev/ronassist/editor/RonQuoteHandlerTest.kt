@@ -51,7 +51,7 @@ class RonQuoteHandlerTest : BasePlatformTestCase() {
                 "score": 100,
             }
             """
-                .trimIndent()
+                .trimIndent(),
         )
     }
 
@@ -74,7 +74,7 @@ class RonQuoteHandlerTest : BasePlatformTestCase() {
                 "<caret>"
             )
             """
-                .trimIndent()
+                .trimIndent(),
         )
     }
 }

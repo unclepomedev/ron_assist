@@ -32,7 +32,7 @@ class RonDuplicateStructFieldInspection : LocalInspectionTool() {
                         holder.registerProblem(
                             nameIdentifier,
                             RonInspectionBundle.message(
-                                "inspection.struct.duplicate.field.problem"
+                                "inspection.struct.duplicate.field.problem",
                             ),
                             ProblemHighlightType.GENERIC_ERROR_OR_WARNING,
                         )
